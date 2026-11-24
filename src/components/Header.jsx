@@ -3,7 +3,7 @@ import { IcInsta, IcTikTok } from "./Icons";
 import { ORDER_NOW_URL } from "../lib/orderNow";
 
 const IcFacebook = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.2c0-.87.24-1.46 1.5-1.46h1.6V3.6C16.3 3.55 15.3 3.5 14.2 3.5c-2.4 0-4 1.46-4 4.15v2.85H7.7v3h2.5V21h3.3z"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.2c0-.87.24-1.46 1.5-1.46h1.6V3.6C16.3 3.55 15.3 3.5 14.2 3.5c-2.4 0-4 1.46-4 4.15v2.85H7.7v3h2.5V21h3.3z"/></svg>
 );
 
 const NAV_ITEMS = [
@@ -52,7 +52,7 @@ export default function Header({ onOpenMobileNav }) {
 
 function BurgerIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
     </svg>
   );

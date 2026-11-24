@@ -75,7 +75,7 @@ export default function Pickup() {
 
           <div className="mini-find">
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <div className="ic" style={{ width: 44, height: 44, borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--maroon)" }}>
+              <div className="ic" style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--paper)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--maroon)" }}>
                 <IcMapPinThin />
               </div>
               <div>

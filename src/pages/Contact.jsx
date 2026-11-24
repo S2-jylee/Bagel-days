@@ -92,7 +92,7 @@ export default function Contact() {
           <div className="contact-layout">
             <div className="contact-card">
               <h4><IcGift /> Catering &amp; Bulk Orders</h4>
-              <p>Planning an event or placing a bulk order? Please fill out the contact form, and we'll get back to you as soon as possible.</p>
+              <p>Planning an event or placing a bulk order? Please fill out the contact form, and we’ll get back to you as soon as possible.</p>
               <img src={cateringCardImg} alt="Catering box with sandwiches and a drink, ready for pickup" className="contact-card-img" />
             </div>
 

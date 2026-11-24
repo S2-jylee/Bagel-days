@@ -1,18 +1,18 @@
 const IcBagSimple = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M6 8h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8Z" />
     <path d="M9 8V6a3 3 0 0 1 6 0v2" />
   </svg>
 );
 
 const IcBolt = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
     <path d="M13 2 3 14h7l-1 8 11-14h-8l1-6Z" />
   </svg>
 );
 
 export const IcChevron = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="9 6 15 12 9 18" />
   </svg>
 );

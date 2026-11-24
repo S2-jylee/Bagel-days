@@ -84,7 +84,7 @@ export default function Home() {
           <div className="widget-card widget-bestsellers">
             <div className="widget-head">
               <h3>Best Sellers</h3>
-              <Link to="/menu" className="widget-link">View Full Menu &rarr;</Link>
+              <Link to="/menu" className="widget-link">View Full Menu</Link>
             </div>
             <div className="mini-grid">
               {bestSellerIds.map((id) => (
@@ -101,7 +101,7 @@ export default function Home() {
               <h3>About Bagel Days</h3>
               <p className="widget-about-tagline">Fresh bagels. Great coffee. Good days.</p>
               <p>Handmade daily with slow cold fermentation, house-made cream cheese, and Campos Coffee.</p>
-              <Link to="/about" className="widget-about-link">Learn More &rarr;</Link>
+              <Link to="/about" className="widget-about-link">Learn More</Link>
             </div>
           </div>
 

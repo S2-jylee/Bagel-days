@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
 
           <div className="foot-col">
-            <h4>INFO</h4>
+            <h4>Info</h4>
             <ul>
               <li>{settings.addressLine1}</li>
               <li>{settings.addressLine2}</li>

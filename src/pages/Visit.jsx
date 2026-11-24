@@ -87,7 +87,7 @@ export default function Visit() {
             <div className="ic"><IcCircleParking /></div>
             <div className="getting-here-text">
               <h4 style={{ color: "var(--ink)", fontSize: "1.05rem", marginBottom: 8 }}>Getting Here</h4>
-              <p style={{ fontSize: ".92rem" }}>We're conveniently located in the heart of Fortitude Valley.</p>
+              <p style={{ fontSize: ".92rem" }}>We’re conveniently located in the heart of Fortitude Valley.</p>
             </div>
             <ul className="check-list">
               <li><IcCheck /><span>A short walk from Fortitude Valley Station</span></li>
@@ -97,7 +97,7 @@ export default function Visit() {
           </div>
 
           <div className="closing-note">
-            <div className="ic" style={{ width: 60, height: 60, borderRadius: "50%", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--maroon)", margin: "0 auto 14px" }}>
+            <div className="ic" style={{ width: 60, height: 60, borderRadius: "50%", background: "var(--paper)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--maroon)", margin: "0 auto 14px" }}>
               {note.image ? <img src={productImageUrl(note.image)} alt="" className="closing-note-img" /> : <IcHeartThin />}
             </div>
             <h3 className="script" style={{ fontSize: "1.4rem" }}>{note.title}</h3>

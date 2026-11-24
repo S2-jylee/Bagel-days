@@ -187,7 +187,7 @@ export default function OrderDisplay() {
     <div className="order-display">
       {!soundEnabled && (
         <button type="button" className="order-display-enable-sound" onClick={enableSound}>
-          🔔 Tap to enable order sound
+          Tap to enable order sound
         </button>
       )}
       {latest ? (
