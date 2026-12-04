@@ -32,14 +32,22 @@ export function UberEatsButton({ href = "https://www.ubereats.com/au/store/bagel
   );
 }
 
-export function DoorDashButton({ href = "https://www.doordash.com/store/bagel-days-TODO", full, icon: Icon = IcBolt }) {
+// DoorDash isn't live yet: the button renders disabled with a "Coming Soon"
+// note. To turn it on, pass the store's real href and comingSoon={false}
+// (or flip the default below).
+export function DoorDashButton({ href = "https://www.doordash.com/store/bagel-days-TODO", full, icon: Icon = IcBolt, comingSoon = true }) {
+  const className = `delivery-btn delivery-btn-doordash${full ? " btn-block" : ""}`;
+  if (comingSoon) {
+    return (
+      <button type="button" className={`${className} is-coming-soon`} disabled>
+        <Icon />
+        <span>DoorDash</span>
+        <span className="delivery-btn-soon">Coming Soon</span>
+      </button>
+    );
+  }
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`delivery-btn delivery-btn-doordash${full ? " btn-block" : ""}`}
-    >
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       <Icon />
       <span>DoorDash</span>
       <IcChevron />
