@@ -12,6 +12,8 @@ import Visit from "./pages/Visit";
 import Contact from "./pages/Contact";
 import OrderDisplay from "./pages/OrderDisplay";
 import Admin from "./pages/Admin";
+import { usePageContent } from "./context/PageContentContext";
+import { useSiteSettings } from "./context/SiteSettingsContext";
 
 const STANDALONE_ROUTES = ["/order-display", "/admin"];
 
@@ -19,6 +21,20 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const location = useLocation();
   const isStandalone = STANDALONE_ROUTES.includes(location.pathname);
+  const { loading: pagesLoading } = usePageContent();
+  const { loading: settingsLoading } = useSiteSettings();
+  const contentReady = isStandalone || (!pagesLoading && !settingsLoading);
+
+  // Fade out the boot screen from index.html once the page has its real
+  // content (pages render nothing and the footer is blank until then).
+  useEffect(() => {
+    if (!contentReady) return;
+    const boot = document.getElementById("boot");
+    if (!boot) return;
+    boot.classList.add("boot-done");
+    const t = setTimeout(() => boot.remove(), 500);
+    return () => clearTimeout(t);
+  }, [contentReady]);
 
   // scroll to top + close overlays on route change; toggle body class for menu page
   useEffect(() => {
