@@ -1,6 +1,13 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useCategories } from "../context/CategoriesContext";
 import FoodCard from "../components/FoodCard";
+import ScrollRail from "../components/ScrollRail";
+
+// Category names are stored in capitals ("COFFEE & DRINK"); show them in
+// title case ("Coffee & Drink") so the nav reads as words, not a shout.
+// Names typed in mixed case are left exactly as entered.
+const displayLabel = (s = "") =>
+  s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s&/-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase()) : s;
 import { useProducts, groupAddons } from "../context/ProductsContext";
 import { IcDonut, IcTub, IcBread, IcCakeSlice, IcCup, IcBowl, IcSet, IcPaperBag, IcTag, IcChevronDown } from "../components/Icons";
 import { IcChevron } from "../components/DeliveryButtons";
@@ -181,7 +188,7 @@ export default function Menu() {
         </div>
 
         <div className="menu-order-layout">
-          <nav className="menu-maincats" aria-label="Menu categories">
+          <ScrollRail as="nav" className="menu-cat-rail" scrollerClassName="menu-maincats" label="categories" aria-label="Menu categories">
             <h3 className="menu-maincats-label">Menu</h3>
             {categories.map((cat) => {
               const Ic = CATEGORY_ICONS[cat.id] || IcTag;
@@ -192,11 +199,11 @@ export default function Menu() {
                   onClick={() => selectCategory(cat)}
                 >
                   {cat.iconUrl ? <img src={cat.iconUrl} alt="" className="menu-maincats-icon" /> : <Ic />}
-                  <span>{cat.label}</span>
+                  <span>{displayLabel(cat.label)}</span>
                 </button>
               );
             })}
-          </nav>
+          </ScrollRail>
 
           <div className="menu-products">
             <div className="menu-category active">
@@ -206,10 +213,10 @@ export default function Menu() {
                   is deliberately outside this wrapper — it should scroll away
                   like normal content, not pin to the top with the header. */}
               <div className="menu-category-sticky">
-                <h2>{activeCategory.label}</h2>
+                <h2>{displayLabel(activeCategory.label)}</h2>
 
                 {activeCategory.subcategories.length > 0 && (
-                  <div className="menu-subcat-pills">
+                  <ScrollRail className="menu-subcat-rail" scrollerClassName="menu-subcat-pills" label="sub-categories">
                     {activeCategory.subcategories.map((sub) => (
                       <button
                         key={sub.id}
@@ -219,7 +226,7 @@ export default function Menu() {
                         {sub.label}
                       </button>
                     ))}
-                  </div>
+                  </ScrollRail>
                 )}
               </div>
 

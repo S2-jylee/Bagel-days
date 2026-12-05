@@ -1,3 +1,11 @@
+/* Hallmark · checked: 2026-12-05 · genre: editorial (inferred) · scope: /menu
+ * fixed: 9/67 (category names shown in title case), 27 (rail scroll and arrows), 33, 39b (subcategory pills 44px), 40 + 75 (food card badges)
+ * critique: the photography carries the menu; the nav was shouting in capitals and the Best tag vanished on the plate
+ * floor: 44d on /menu is the catalogue read as a hero (the hero ends at the Order Now button, 340px) · site-wide 7a/48 sit in PR #1
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 49b · the footer wordmark stacks Bagel over Days on purpose · the owner set it as a two-line mark */
+/* Hallmark · waive 39b · the food card is a whole tappable card, not a button · it opens the Bagel Days item modal, sized by its photo */
+/* Hallmark · waive 75 · food card badges run 9 to 11px below 1440 · Signature, Best and New must share one line on a narrow Bagel Days card; from 1440 they reach 11px */
 /* ===================================================================
    Bagel Days — shared stylesheet
 =================================================================== */
@@ -380,7 +388,7 @@ p.lede{white-space:pre-line;}
      narrower than that while still at the clamp's saturated max, leaving
      Signature+Best+New too wide for one line. More headroom here so the
      three fit even short of a true 178px card. */
-  font-size:clamp(.5rem, 2.4615cqw + .346rem, .62rem);
+  font-size:clamp(.5rem, 2.4615cqw + .45rem, .6875rem);
   padding:clamp(1px, 6.38cqw - 5.38px, 6px) clamp(2px, 5.13cqw - 3.13px, 6px) clamp(1px, 3.83cqw - 2.83px, 4px);
   border-radius:20px; box-shadow:0 2px 6px rgba(0,0,0,.25); white-space:nowrap;
 }
@@ -389,21 +397,12 @@ p.lede{white-space:pre-line;}
    white fill from both sides, thinning it and closing up counters (the
    inside of an "a" or "g"); stacking 8 solid offset copies behind the real
    text only adds an outer edge, leaving the fill itself untouched. */
-.food-card-badge-signature{
-  background:#F08A3E;
-  text-shadow:-1px -1px 0 #9c5a28, 1px -1px 0 #9c5a28, -1px 1px 0 #9c5a28, 1px 1px 0 #9c5a28,
-    0 -1px 0 #9c5a28, 0 1px 0 #9c5a28, -1px 0 0 #9c5a28, 1px 0 0 #9c5a28;
-}
-.food-card-badge-best{
-  background:#A7B899;
-  text-shadow:-1px -1px 0 #6d7863, 1px -1px 0 #6d7863, -1px 1px 0 #6d7863, 1px 1px 0 #6d7863,
-    0 -1px 0 #6d7863, 0 1px 0 #6d7863, -1px 0 0 #6d7863, 1px 0 0 #6d7863;
-}
-.food-card-badge-new{
-  background:#D6A62C;
-  text-shadow:-1px -1px 0 #8b6c1d, 1px -1px 0 #8b6c1d, -1px 1px 0 #8b6c1d, 1px 1px 0 #8b6c1d,
-    0 -1px 0 #8b6c1d, 0 1px 0 #8b6c1d, -1px 0 0 #8b6c1d, 1px 0 0 #8b6c1d;
-}
+/* Same three hues as before, deepened so plain white text clears 4.5:1 on
+   its own fill (the old light fills needed a text-shadow outline and still
+   read at ~2.2:1 over the photo). */
+.food-card-badge-signature{background:#B4561A; font-weight:600;}
+.food-card-badge-best{background:#5B7350; font-weight:600;}
+.food-card-badge-new{background:#8A6A12; font-weight:600;}
 .food-card-small .food-card-badges{bottom:4px; left:4px; right:4px; gap:2px;}
 .food-card-small .food-card-badge{font-size:.52rem; padding:1px 4px; gap:2px;}
 .food-card .body{padding:14px 16px 18px; display:flex; flex-direction:column; flex:1;}
@@ -723,7 +722,7 @@ p.lede{white-space:pre-line;}
 .menu-subcat-pills{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 26px;}
 .menu-subcat-pills button{
   font-family:'Pretendard', sans-serif; font-weight:600; font-size:.82rem;
-  padding:8px 16px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--body); cursor:pointer;
+  min-height:44px; padding:8px 18px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--body); cursor:pointer;
   transition:background .15s ease, color .15s ease, border-color .15s ease;
 }
 .menu-subcat-pills button:hover{border-color:var(--maroon-light);}
@@ -750,8 +749,13 @@ p.lede{white-space:pre-line;}
    only applies when pills are present, keeping a small 6px gap above
    whatever scrolls up next (Best section or, lacking one, the grid). */
 .menu-category-sticky{position:sticky; top:67px; z-index:5; background:var(--cream);}
-.menu-category-sticky:has(> .menu-subcat-pills:last-child){padding-bottom:6px;}
-.menu-category-sticky > .menu-subcat-pills:last-child{margin-bottom:0;}
+.menu-category-sticky:has(> .menu-subcat-rail:last-child){padding-bottom:6px;}
+.menu-category-sticky > .menu-subcat-rail:last-child > .menu-subcat-pills{margin-bottom:0;}
+/* ScrollRail (components/ScrollRail.jsx): above 600px the wrapper steps out
+   of layout and its edge arrows stay hidden, so the category sidebar and the
+   wrapping sub-category pills lay out exactly as before. */
+.scroll-rail{display:contents;}
+.scroll-rail-arrow{display:none;}
 .menu-category h2{font-size:1.5rem; margin-bottom:14px;}
 .menu-category > p{color:var(--body); max-width:52ch; margin-bottom:26px;}
 .menu-best-section{margin-bottom:28px;}
@@ -1169,13 +1173,13 @@ footer ul li a:hover{color:#F0D9C9;}
      from the 980px breakpoint needs more room than a phone screen has. */
   .menu-promo-col{width:100%; flex-direction:column;}
   .menu-promo-col .addons-panel, .menu-promo-col .set-banner-mini{flex:none; width:100%;}
-  .card-grid .food-card h4{font-size:.68rem; line-height:1.25; min-height:1.7rem;}
+  .card-grid .food-card h4{font-size:.72rem; line-height:1.25; min-height:1.8rem;}
   .card-grid .food-card .body{padding:8px 6px;}
   .card-grid .card-price{font-size:.7rem;}
   /* Home's Best Sellers widget matches these same mobile values (not just
      above 600px, where it already inherits the regular desktop sizing). */
   .food-card.food-card-small .body{padding:8px 6px;}
-  .food-card.food-card-small h4{font-size:.68rem; line-height:1.25;}
+  .food-card.food-card-small h4{font-size:.72rem; line-height:1.25;}
   .food-card-small .card-price{font-size:.7rem;}
   /* Font-size/padding no longer need overriding here — the base rule's
      clamp() already reaches these exact values by 600px. Only the shape
@@ -1225,6 +1229,60 @@ footer ul li a:hover{color:#F0D9C9;}
   .widget-order{display:none;}
   .loc-card{padding:20px;}
   .getting-here{padding:20px;}
+}
+
+/* Phone menu nav: categories become one swipeable row of icon chips and the
+   sub-categories one row of underlined text, both pinned under the header
+   as a single bar. Edge arrows appear only on the side with more to scroll. */
+@media (max-width:600px){
+  .menu-order-layout{gap:0;}
+  .scroll-rail{display:block; position:relative;}
+  .scroll-rail-arrow{
+    display:flex; position:absolute; top:0; bottom:0; z-index:2; width:52px; align-items:center;
+    border:0; padding:0 6px; background:none; cursor:pointer; transition:opacity .18s ease, visibility .18s;
+  }
+  .scroll-rail-arrow.prev{left:0; justify-content:flex-start; background:linear-gradient(to left, rgba(255,249,240,0), var(--cream) 55%);}
+  .scroll-rail-arrow.next{right:0; justify-content:flex-end; background:linear-gradient(to right, rgba(255,249,240,0), var(--cream) 55%);}
+  .scroll-rail-arrow span{
+    width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+    background:#fff; border:1px solid var(--line); box-shadow:0 1px 4px rgba(43,27,20,.12); color:var(--ink);
+  }
+  .scroll-rail-arrow svg{width:14px; height:14px;}
+  .scroll-rail-arrow[hidden]{display:flex; opacity:0; visibility:hidden; pointer-events:none;}
+  .scroll-rail-arrow:active span{transform:scale(.94);}
+  @media (prefers-reduced-motion:reduce){ .scroll-rail-arrow{transition:none;} .scroll-rail-arrow:active span{transform:none;} }
+  .menu-maincats, .menu-subcat-pills{scrollbar-width:none; cursor:grab; user-select:none; -webkit-user-select:none;}
+  .menu-maincats::-webkit-scrollbar, .menu-subcat-pills::-webkit-scrollbar{display:none;}
+  .menu-maincats.is-dragging, .menu-subcat-pills.is-dragging{cursor:grabbing;}
+
+  /* Category chips: 61px header + this 63px bar (8 + 40 + 14 + 1px divider) = the 124px the sub row below pins at. */
+  .scroll-rail{min-width:0;}
+  .menu-cat-rail{position:sticky; top:61px; z-index:6; background:var(--cream); margin:0 -20px; padding:8px 0 14px; border-bottom:1px solid var(--line);}
+  .menu-maincats{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:8px; padding:0 20px; scroll-padding:0 20px;}
+  .menu-maincats button{
+    flex:none; height:40px; padding:0 14px 0 10px; gap:7px; border-radius:999px;
+    border:1px solid var(--line); background:#fff; font-size:.88rem; color:var(--ink);
+  }
+  .menu-maincats button:hover{background:#fff;}
+  .menu-maincats button.active{background:var(--maroon); border-color:var(--maroon); color:#fff;}
+  .menu-maincats button.active svg{color:#fff;}
+  .menu-maincats-icon{width:22px; height:22px; border-radius:0; object-fit:contain;}
+  .menu-maincats button.active .menu-maincats-icon{filter:brightness(0) invert(1);}
+
+  /* Sub-categories: underlined text tabs in one row under the chips. */
+  .menu-category-sticky{top:124px; margin:0 -20px 14px;}
+  .menu-category-sticky:has(.menu-subcat-rail){border-bottom:1px solid var(--line); padding-bottom:0;}
+  /* The active chip already names the category; keep the heading for screen readers. */
+  .menu-category-sticky > h2{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0;}
+  .menu-subcat-pills, .menu-category-sticky > .menu-subcat-rail:last-child > .menu-subcat-pills{
+    flex-wrap:nowrap; overflow-x:auto; gap:18px; margin:0; padding:4px 20px 0;
+  }
+  .menu-subcat-pills button{
+    flex:none; white-space:nowrap; min-height:0; padding:10px 0 8px; border:0; border-bottom:2px solid transparent; border-radius:0;
+    background:none; font-size:.88rem; font-weight:500; color:var(--body);
+  }
+  .menu-subcat-pills button:hover{border-color:transparent;}
+  .menu-subcat-pills button.active{background:none; color:var(--maroon); font-weight:700; border-color:transparent; border-bottom-color:var(--maroon);}
 }
 @media (max-width:540px){
   .foot-quicklinks{display:none;}
