@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useProducts, groupAddons } from "../context/ProductsContext";
 import { useCategories } from "../context/CategoriesContext";
 import { IcBag } from "./Icons";
 import { IcChevron } from "./DeliveryButtons";
 import { ORDER_NOW_URL } from "../lib/orderNow";
+import { useDialog } from "../lib/useDialog";
 
 const IcClose = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -92,11 +93,18 @@ function resolveSectionProducts(section, products) {
 // Bagel/Cream Cheese chip opens that item's own detail over the Set's).
 function ProductModal({ id, onClose, nested }) {
   const { products } = useProducts();
+  if (!products[id]) return null;
+  return <ProductModalView id={id} onClose={onClose} nested={nested} />;
+}
+
+function ProductModalView({ id, onClose, nested }) {
+  const { products } = useProducts();
   const { categories } = useCategories();
   const p = products[id];
   const [nestedId, setNestedId] = useState(null);
-
-  if (!p) return null;
+  const boxRef = useRef(null);
+  const titleId = useId();
+  useDialog(boxRef, onClose);
 
   return createPortal(
     <div
@@ -109,7 +117,15 @@ function ProductModal({ id, onClose, nested }) {
         onClose();
       }}
     >
-      <div className="product-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="product-modal"
+        ref={boxRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
         <button type="button" className="product-modal-close" onClick={onClose} aria-label="Close">
           <IcClose />
         </button>
@@ -117,7 +133,7 @@ function ProductModal({ id, onClose, nested }) {
         <div className="product-modal-body">
           {p.variants.length > 0 ? (
             <>
-              <h3 className="product-modal-name">{p.name}</h3>
+              <h3 className="product-modal-name" id={titleId}>{p.name}</h3>
               <div className="product-modal-title-row">
                 <span className="product-modal-size-label">{p.baseVariantLabel}</span>
                 <span className="product-modal-price">${p.price.toFixed(2)}</span>
@@ -131,7 +147,7 @@ function ProductModal({ id, onClose, nested }) {
             </>
           ) : (
             <div className="product-modal-title-row">
-              <h3>{p.name}</h3>
+              <h3 id={titleId}>{p.name}</h3>
               <span className="product-modal-price">${p.price.toFixed(2)}</span>
             </div>
           )}
@@ -254,7 +270,7 @@ export default function FoodCard({ id, small }) {
         tabIndex={0}
         onClick={() => setOpen(true)}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen(true))}
-        aria-label={`View ${p.name} details`}
+        aria-label={`${p.name}, $${p.price.toFixed(2)}. View details`}
       >
         <div className="thumb">
           {p.badges.length > 0 && (
@@ -264,7 +280,7 @@ export default function FoodCard({ id, small }) {
               ))}
             </div>
           )}
-          <img src={p.img} alt={p.name} />
+          <img src={p.img} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="body">
           <h4 className="card-name-trigger">{p.name}</h4>

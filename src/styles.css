@@ -518,10 +518,13 @@ p.lede{white-space:pre-line;}
 }
 .product-modal-close{
   position:absolute; top:12px; right:12px; z-index:1;
-  width:34px; height:34px; border-radius:50%; background:rgb(var(--paper-rgb) / .9); border:none;
+  width:44px; height:44px; border-radius:50%; background:rgb(var(--paper-rgb) / .9); border:none;
   display:flex; align-items:center; justify-content:center; color:var(--maroon); cursor:pointer;
 }
 .product-modal-close:hover{background:var(--paper);}
+/* While a product modal is open the page behind stays put (useDialog). */
+html.modal-open, html.modal-open body{overflow:hidden;}
+.product-modal:focus{outline:none;}
 .product-modal-close svg{width:18px; height:18px;}
 .product-modal-img{aspect-ratio:4/3; overflow:hidden; background:var(--paper); flex-shrink:0;}
 .product-modal-img img{width:100%; height:100%; object-fit:contain;}
@@ -1234,9 +1237,9 @@ footer ul li a:hover{color:var(--tan-light);}
      from the 980px breakpoint needs more room than a phone screen has. */
   .menu-promo-col{width:100%; flex-direction:column;}
   .menu-promo-col .addons-panel, .menu-promo-col .set-banner-mini{flex:none; width:100%;}
-  .card-grid .food-card h4{font-size:.72rem; line-height:1.25; min-height:1.8rem;}
+  .card-grid .food-card h4{font-size:.75rem; line-height:1.25; min-height:1.875rem;}
   .card-grid .food-card .body{padding:8px 6px;}
-  .card-grid .card-price{font-size:.7rem;}
+  .card-grid .card-price{font-size:.75rem;}
   /* Home's Best Sellers widget matches these same mobile values (not just
      above 600px, where it already inherits the regular desktop sizing). */
   .food-card.food-card-small .body{padding:8px 6px;}
@@ -1316,12 +1319,12 @@ footer ul li a:hover{color:var(--tan-light);}
   .menu-maincats::-webkit-scrollbar, .menu-subcat-pills::-webkit-scrollbar{display:none;}
   .menu-maincats.is-dragging, .menu-subcat-pills.is-dragging{cursor:grabbing;}
 
-  /* Category chips: 61px header + this 63px bar (8 + 40 + 14 + 1px divider) = the 124px the sub row below pins at. */
+  /* Category chips: 61px header + this 67px bar (8 + 44 + 14 + 1px divider) = the 128px the sub row below pins at. */
   .scroll-rail{min-width:0;}
   .menu-cat-rail{position:sticky; top:61px; z-index:6; background:var(--cream); margin:0 -20px; padding:8px 0 14px; border-bottom:1px solid var(--line);}
   .menu-maincats{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:8px; padding:0 20px; scroll-padding:0 20px;}
   .menu-maincats button{
-    flex:none; height:40px; padding:0 14px 0 10px; gap:7px; border-radius:999px;
+    flex:none; height:44px; padding:0 16px 0 12px; gap:7px; border-radius:999px;
     border:1px solid var(--line); background:var(--paper); font-size:.88rem; color:var(--ink);
   }
   .menu-maincats button:hover{background:var(--paper);}
@@ -1331,15 +1334,15 @@ footer ul li a:hover{color:var(--tan-light);}
   .menu-maincats button.active .menu-maincats-icon{filter:brightness(0) invert(1);}
 
   /* Sub-categories: underlined text tabs in one row under the chips. */
-  .menu-category-sticky{top:124px; margin:0 -20px 14px;}
+  .menu-category-sticky{top:128px; margin:0 -20px 14px;}
   .menu-category-sticky:has(.menu-subcat-rail){border-bottom:1px solid var(--line); padding-bottom:0;}
   /* The active chip already names the category; keep the heading for screen readers. */
   .menu-category-sticky > h2{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0;}
   .menu-subcat-pills, .menu-category-sticky > .menu-subcat-rail:last-child > .menu-subcat-pills{
-    flex-wrap:nowrap; overflow-x:auto; gap:18px; margin:0; padding:4px 20px 0;
+    flex-wrap:nowrap; overflow-x:auto; gap:18px; margin:0; padding:0 20px;
   }
   .menu-subcat-pills button{
-    flex:none; white-space:nowrap; min-height:0; padding:10px 0 8px; border:0; border-bottom:2px solid transparent; border-radius:0;
+    flex:none; white-space:nowrap; min-height:44px; padding:14px 0 8px; border:0; border-bottom:2px solid transparent; border-radius:0;
     background:none; font-size:.88rem; font-weight:500; color:var(--body);
   }
   .menu-subcat-pills button:hover{border-color:transparent;}

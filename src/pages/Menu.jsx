@@ -1,13 +1,8 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useCategories } from "../context/CategoriesContext";
 import FoodCard from "../components/FoodCard";
 import ScrollRail from "../components/ScrollRail";
-
-// Category names are stored in capitals ("COFFEE & DRINK"); show them in
-// title case ("Coffee & Drink") so the nav reads as words, not a shout.
-// Names typed in mixed case are left exactly as entered.
-const displayLabel = (s = "") =>
-  s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s&/-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase()) : s;
 import { useProducts, groupAddons } from "../context/ProductsContext";
 import { IcDonut, IcTub, IcBread, IcCakeSlice, IcCup, IcBowl, IcSet, IcPaperBag, IcTag, IcChevronDown } from "../components/Icons";
 import { IcChevron } from "../components/DeliveryButtons";
@@ -15,6 +10,12 @@ import { productImageUrl } from "../lib/assetUrl";
 import { ORDER_NOW_URL } from "../lib/orderNow";
 import { useSeo, SITE_URL } from "../lib/seo";
 import { usePageContent } from "../context/PageContentContext";
+
+// Category names are stored in capitals ("COFFEE & DRINK"); show them in
+// title case ("Coffee & Drink") so the nav reads as words, not a shout.
+// Names typed in mixed case are left exactly as entered.
+const displayLabel = (s = "") =>
+  s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s&/-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase()) : s;
 
 // Fallback for the "Make It A Set" mini-banner until admin (Menu > Set tab)
 // saves a page_content row for "menu" — reused from there so this page never
@@ -115,14 +116,45 @@ export default function Menu() {
   // lock onto that placeholder's first category (Bagels) forever instead
   // of whichever one is actually first in the real sort order (e.g. Set,
   // once moved to the top). Sync once, the first time real data arrives.
+  // The open category (and sub-category) also lives in the URL
+  // (/menu?category=set&sub=...), so a link can open a given category and
+  // coming Back to the menu returns to the one that was open.
+  const [searchParams, setSearchParams] = useSearchParams();
   const didSyncInitialCategory = useRef(false);
   useEffect(() => {
     if (categoriesLoading || didSyncInitialCategory.current) return;
     didSyncInitialCategory.current = true;
-    const first = categories[0];
-    setActiveCat(first.id);
-    setActiveSubcat(first.subcategories?.[0]?.id ?? null);
-  }, [categoriesLoading, categories]);
+    const wanted = categories.find((c) => c.id === searchParams.get("category"));
+    const cat = wanted ?? categories[0];
+    const wantedSub = wanted && cat.subcategories?.find((s) => s.id === searchParams.get("sub"));
+    setActiveCat(cat.id);
+    setActiveSubcat(wantedSub?.id ?? cat.subcategories?.[0]?.id ?? null);
+  }, [categoriesLoading, categories, searchParams]);
+
+  // Switching category or sub-category from far down the page (the nav is
+  // pinned, so it's always in reach) would otherwise leave the reader at the
+  // same scroll depth in a different, often shorter list: below its products,
+  // looking at the Set banner or the footer. Bring the new list's top up
+  // under the pinned bar instead — only ever upward, never pulling someone
+  // who's still above the list down to it.
+  const productsRef = useRef(null);
+  const pendingScroll = useRef(false);
+  useEffect(() => {
+    if (!pendingScroll.current) return;
+    pendingScroll.current = false;
+    const el = productsRef.current;
+    if (!el) return;
+    const sticky = el.querySelector(".menu-category-sticky");
+    const stickTop = sticky ? parseFloat(getComputedStyle(sticky).top) || 0 : 0;
+    const target = el.getBoundingClientRect().top + window.scrollY - stickTop;
+    if (window.scrollY > target + 1) window.scrollTo({ top: target, behavior: "auto" });
+  }, [activeCat, activeSubcat]);
+
+  function showInUrl(catId, subId) {
+    const next = { category: catId };
+    if (subId) next.sub = subId;
+    setSearchParams(next, { replace: true });
+  }
 
   const activeCategory = categories.find((c) => c.id === activeCat) ?? categories[0];
   const activeSubcategory = activeCategory.subcategories?.find((s) => s.id === activeSubcat) ?? null;
@@ -164,8 +196,17 @@ export default function Menu() {
   );
 
   function selectCategory(cat) {
+    const subId = cat.subcategories?.[0]?.id ?? null;
+    pendingScroll.current = true;
     setActiveCat(cat.id);
-    setActiveSubcat(cat.subcategories?.[0]?.id ?? null);
+    setActiveSubcat(subId);
+    showInUrl(cat.id, subId);
+  }
+
+  function selectSubcategory(subId) {
+    pendingScroll.current = true;
+    setActiveSubcat(subId);
+    showInUrl(activeCat, subId);
   }
 
   function goToSetCategory() {
@@ -189,7 +230,7 @@ export default function Menu() {
 
         <div className="menu-order-layout">
           <ScrollRail as="nav" className="menu-cat-rail" scrollerClassName="menu-maincats" label="categories" aria-label="Menu categories">
-            <h3 className="menu-maincats-label">Menu</h3>
+            <h2 className="menu-maincats-label">Menu</h2>
             {categories.map((cat) => {
               const Ic = CATEGORY_ICONS[cat.id] || IcTag;
               return (
@@ -205,7 +246,7 @@ export default function Menu() {
             })}
           </ScrollRail>
 
-          <div className="menu-products">
+          <div className="menu-products" ref={productsRef}>
             <div className="menu-category active">
               {/* Sticks below the site header while scrolling, so the category
                   name + subcat pills stay visible instead of scrolling out of
@@ -221,7 +262,7 @@ export default function Menu() {
                       <button
                         key={sub.id}
                         className={activeSubcat === sub.id ? "active" : ""}
-                        onClick={() => setActiveSubcat(sub.id)}
+                        onClick={() => selectSubcategory(sub.id)}
                       >
                         {sub.label}
                       </button>
